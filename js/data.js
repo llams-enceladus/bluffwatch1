@@ -92,10 +92,7 @@ const DATA = {
   }],
   // Photo slots. Fill in src (e.g. "assets/images/community.jpg"), alt (describe the picture) and credit (who/where it is from).
   // Leave src empty to keep a slot unused. Home page: community = 01, science = 02, monitoring = 03, band = optional wide banner.
-  photos: {
-    community: {src:"",alt:"",credit:""}, science: {src:"",alt:"",credit:""}, monitoring: {src:"",alt:"",credit:""}, band: {src:"",alt:"",credit:""}
-  },
-
+  
   featured: { text: "In a four-year Scripps study of north San Diego County cliffs, in-ground sensors detected cliff movement hours to days before each of five tracked collapses. Researchers say more work is needed before this could become an actionable public warning system.", source: "Scripps Institution of Oceanography, July 9, 2026", url: "https://scripps.ucsd.edu/news/new-report-outlines-potential-predict-coastal-cliff-collapses" },
 
   // Official safety links (homepage-level; confirm deep links before launch)
