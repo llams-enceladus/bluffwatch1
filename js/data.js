@@ -27,7 +27,7 @@
     { src: "assets/images/bluff-1.jpg", alt: "DESCRIBE PHOTO 1 (what is in the picture)", credit: "Photo: YOUR NAME" },
     { src: "assets/images/bluff-2.jpg", alt: "DESCRIBE PHOTO 2 (what is in the picture)", credit: "Photo: YOUR NAME" },
     { src: "assets/images/bluff-3.jpg", alt: "DESCRIBE PHOTO 3 (what is in the picture)", credit: "Photo: YOUR NAME" },
-    { src: "assets/images/bluff-4.jpg", alt: "DESCRIBE PHOTO 4 (what is in the picture)", credit: "Photo: YOUR NAME" }
+    
   ],
   // Optional credited photos for the homepage story sections and an optional full-width band.
 
