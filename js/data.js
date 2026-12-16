@@ -1,8 +1,5 @@
-/* =====================================================================
-   DATA — EDIT THIS BLOCK TO UPDATE THE SITE. No page code needs changing.
-   Nothing here is invented survey data. Empty arrays show labeled empty states.
-   ===================================================================== */
-const DATA = {
+//* =====================================================================
+  DATA = {
   org: { name: "BluffWatch", instagram: "bluffwatch", contact: "lucalamoureux@gmail.com" },
 
   // Add a record per measurement/survey. Numeric `value` + `units` feeds the chart.
@@ -26,7 +23,12 @@ const DATA = {
   // Add a verified, credited photograph of an Encinitas bluff (data: URI or embedded file).
   heroImage: { src: "", alt: "", credit: "" },
   // Opening slideshow: add credited bluff photographs here, e.g. {src:"data:... or hosted file", alt:"...", credit:"..."}.
-  heroSlides: [],
+  heroSlides: [
+    { src: "assets/images/bluff-1.jpg", alt: "DESCRIBE PHOTO 1 (what is in the picture)", credit: "Photo: YOUR NAME" },
+    { src: "assets/images/bluff-2.jpg", alt: "DESCRIBE PHOTO 2 (what is in the picture)", credit: "Photo: YOUR NAME" },
+    { src: "assets/images/bluff-3.jpg", alt: "DESCRIBE PHOTO 3 (what is in the picture)", credit: "Photo: YOUR NAME" },
+    { src: "assets/images/bluff-4.jpg", alt: "DESCRIBE PHOTO 4 (what is in the picture)", credit: "Photo: YOUR NAME" }
+  ],
   // Optional credited photos for the homepage story sections and an optional full-width band.
 
   // Articles. Add a new object to publish another article; it appears on Monitoring and is linked as #article-<id>.
