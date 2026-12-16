@@ -1,8 +1,4 @@
-//* =====================================================================
-  /* =====================================================================
-   DATA — EDIT THIS BLOCK TO UPDATE THE SITE. No page code needs changing.
-   Nothing here is invented survey data. Empty arrays show labeled empty states.
-   ===================================================================== */
+
 const DATA = {
   org: { name: "BluffWatch", instagram: "bluffwatch", contact: "lucalamoureux@gmail.com" },
 
@@ -47,7 +43,6 @@ const DATA = {
       { p: "Although some changes occur gradually, bluff failures can also happen relatively suddenly. Understanding how and when these changes occur is an important part of coastal research." },
       { p: "Scripps researchers study these processes to better understand erosion patterns, identify changes in cliff structure, and investigate whether measurable ground movement can provide information about potential failures." },
       { p: "Monitoring is especially important in developed coastal areas, where bluffs exist near public roads, railways, houses and other infrastructure." },
-      { img: "art-scripps-1", alt: "Eroding bluffs with cliff-top infrastructure" },
       { h: "How does Scripps monitor the coastline?" },
       { p: "Scripps researchers use several technologies to observe coastal change. Below are overviews of each." },
       { h3: "LiDAR: Mapping the shape of the coastline" },
@@ -55,7 +50,6 @@ const DATA = {
       { p: "As the laser pulses return to the source, the measurements can be processed into a point cloud: a collection of individual measurements representing the surface of a beach or cliff." },
       { p: "By comparing LiDAR surveys collected across different times, scientists can identify changes in coastal elevation and surface shape." },
       { p: "Scripps has used truck-mounted mobile LiDAR systems and aerial LiDAR surveys to investigate coastal change. These approaches allow researchers to observe different sections of the coastline at different spatial scales." },
-      { img: "art-scripps-2", alt: "Truck-mounted LiDAR system on a beach" },
       { h3: "Ground-based sensors: Measuring movement" },
       { p: "While LiDAR provides detailed information about surface shape, ground-based sensors can measure movement and deformation at more precise locations." },
       { p: "In its San Diego County coastal cliff research, Scripps researchers used instruments including:" },
@@ -67,7 +61,6 @@ const DATA = {
       { loc: ["Beacon’s Beach", "Scripps researchers have studied the landslide conditions near the public trail at Beacon’s Beach, a site that has been part of efforts to investigate ground movement and coastal bluff behavior."] },
       { loc: ["San Elijo State Beach", "Researchers have used this location to investigate coastal cliff deformation and failure. It was one of the instrumented sites included in Scripps’ four-year coastal landslide research effort."] },
       { p: "These locations provide examples of how coastal monitoring can be applied to different bluff environments." },
-      { img: "art-scripps-3", alt: "Bluffs at Beacon’s Beach or San Elijo State Beach" },
       { h: "What has the research revealed?" },
       { p: "In July 2026, Scripps published an update describing findings from a four-year coastal cliff monitoring study." },
       { p: "Researchers reported that ground-based sensors detected movement several hours to days before five observed cliff failures: three at San Elijo State Beach." },
@@ -81,7 +74,6 @@ const DATA = {
       { p: "Scripps researchers have conducted aerial LiDAR surveys twice a year since 2023. The measurements can help scientists examine cliff retreat, shoreline retreat, and changes in beach volume." },
       { p: "The first aerial LiDAR flight associated with the 2026 El Niño study was completed in October 2026, with another flight planned for spring 2027." },
       { p: "By comparing measurements over time, researchers hope to better understand how the coastline responds to changing waves, rainfall, and elevated water levels." },
-      { img: "art-scripps-4", alt: "Survey aircraft used for aerial LiDAR" },
       { h: "Why this research matters to Encinitas" },
       { p: "Coastal monitoring helps turn observations into scientific information." },
       { p: "For communities such as Encinitas, research conducted by Scripps provides insight into the processes affecting nearby beaches and bluffs." },
@@ -98,7 +90,11 @@ const DATA = {
       { cite: "Scripps Coastal Processes Group.", title: "Coastal Processes Group", url: "https://siocpg.ucsd.edu/" }
     ]
   }],
-  photos: { monitoring: {src:"",alt:"",credit:""}, science: {src:"",alt:"",credit:""}, community: {src:"",alt:"",credit:""}, band: {src:"",alt:"",credit:""} },
+  // Photo slots. Fill in src (e.g. "assets/images/community.jpg"), alt (describe the picture) and credit (who/where it is from).
+  // Leave src empty to keep a slot unused. Home page: community = 01, science = 02, monitoring = 03, band = optional wide banner.
+  photos: {
+    community: {src:"",alt:"",credit:""}, science: {src:"",alt:"",credit:""}, monitoring: {src:"",alt:"",credit:""}, band: {src:"",alt:"",credit:""}
+  },
 
   featured: { text: "In a four-year Scripps study of north San Diego County cliffs, in-ground sensors detected cliff movement hours to days before each of five tracked collapses. Researchers say more work is needed before this could become an actionable public warning system.", source: "Scripps Institution of Oceanography, July 9, 2026", url: "https://scripps.ucsd.edu/news/new-report-outlines-potential-predict-coastal-cliff-collapses" },
 

@@ -1,4 +1,5 @@
 /* ============================ RENDERING ============================ */
+/* ============================ RENDERING ============================ */
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const link = (u, t) => u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)} <span class="mono">↗</span></a>` : `<span class="mono">[source link needed]</span>`;
@@ -24,11 +25,11 @@ function articlePage(id, inline) {
     return "";
   }).join("");
   return `${hero}<section class="art-hero"><div class="wrap">${inline ? "" : '<p class="mono"><a href="#monitoring">← MONITORING</a></p>'}<p class="mono" style="margin-top:${inline ? 0 : 40}px;color:var(--teal)">${esc(a.kicker)}</p><h1 class="atitle">${esc(a.title)}</h1><p class="dek">${esc(a.dek)}</p><p class="mono">BY ${esc(a.byline).toUpperCase()} · ${fmt(a.date).toUpperCase()}</p></div></section>
-<section style="padding-top:0"><div class="wrap">${slot("art-" + a.id + "-hero", "Lead image for the article", "21/9")}<div class="agrid"><nav class="atoc" aria-label="In this article"><p class="mono">IN THIS ARTICLE</p>${toc.map(t => `<button onclick="document.getElementById('${t[0]}').scrollIntoView({behavior:'smooth'})">${esc(t[1])}</button>`).join("")}</nav>
+<section style="padding-top:0"><div class="wrap"><div class="agrid"><nav class="atoc" aria-label="In this article"><p class="mono">IN THIS ARTICLE</p>${toc.map(t => `<button onclick="document.getElementById('${t[0]}').scrollIntoView({behavior:'smooth'})">${esc(t[1])}</button>`).join("")}</nav>
 <div class="abody">${body}<h2 class="ah" style="font-size:1.4rem">Sources and further reading</h2><ol class="asrc">${a.sources.map(x => `<li><strong>${esc(x.cite)}</strong> ${link(x.url, x.title)}</li>`).join("")}</ol>${inline ? "" : `<p class="mono" style="margin-top:32px"><a href="#monitoring">← Back to Monitoring</a></p>`}</div></div></div></section>`;
 }
 function updatesHTML(list) {
-  if (!list.length) return `<div class="ph"><strong>Placeholder.</strong> No verified updates have been added yet. Add entries to <code>DATA.updates</code> (headline, date, summary, category, source, sourceUrl).</div>`;
+  if (!list.length) return `<div class="ph">No updates have been posted yet. Check back soon.</div>`;
   return [...list].sort((a,b)=>b.date.localeCompare(a.date)).map(u => `<article class="row"><span class="mono">${fmt(u.date)}<br><span class="tag">${esc(u.category)}</span></span><div><h3>${u.internal ? `<a href="${esc(u.internal)}" style="text-decoration:none">${esc(u.headline)}</a>` : esc(u.headline)}</h3><p>${esc(u.summary)}</p></div><span class="mono">${esc(u.source)}<br>${u.internal ? `<a href="${esc(u.internal)}">Read the article →</a>` : link(u.sourceUrl, "original")}</span></article>`).join("");
 }
 function resList(arr) { return arr.map(r => `<div class="row"><span class="mono">${esc(r.org)}${r.date ? "<br>" + esc(r.date) : ""}</span><div><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p></div><span>${link(r.url, "Source")}</span></div>`).join(""); }
@@ -100,13 +101,14 @@ safety() { return `
 resources() {
   const groups = [...new Set(DATA.sources.map(s => s.group))];
   return `<section class="hero2 d lib"><svg class="ctr" viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><g class="cl" fill="none" stroke="#079FB2" stroke-opacity=".3">${[...Array(9)].map((_,i)=>`<path d="M300 ${20+i*40}Q600 ${-20+i*40} 800 ${40+i*40}T1250 ${10+i*40}"/>`).join("")}</g></svg><div class="wrap"><p class="mono">RESOURCES &amp; ABOUT</p><h1 class="big">Resources<br><em>&amp; About.</em></h1></div></section>
-<section><div class="wrap"><h2>Community resources</h2><p style="max-width:40em">Where to get reliable, official information about the Encinitas coast.</p>${resList(DATA.safety)}<div class="ph"><strong>Placeholder.</strong> Add local events, school programs, volunteer opportunities and other community resources here (as a new list in <code>DATA</code>).</div></div></section>
-<section class="alt"><div class="wrap"><h2>Scientific Sources</h2>${groups.map(g=>`<h3 class="mono" style="margin-top:40px">${esc(g).toUpperCase()}</h3>${resList(DATA.sources.filter(s=>s.group===g))}`).join("")}
-<div class="ph">Add specific publications (title, author, date, direct link) to <code>DATA.sources</code> as the team verifies them.</div></div></section>
+<section><div class="wrap"><h2>Community resources</h2><p style="max-width:40em">Where to get reliable, official information about the Encinitas coast.</p>${resList(DATA.safety)}</div></section>
+<section class="alt"><div class="wrap"><h2>Scientific Sources</h2>${groups.map(g=>`<h3 class="mono" style="margin-top:40px">${esc(g).toUpperCase()}</h3>${resList(DATA.sources.filter(s=>s.group===g))}`).join("")}</div></section>
 <section class="alt"><div class="wrap"><h2>About the Initiative</h2>
+<h3 class="mono" style="margin-top:24px">OUR MISSION</h3>
+<p class="mstate">We aim to bridge the gap between coastal science and community awareness by providing accessible research, educational resources, and reliable information about the changing Encinitas coastline. By connecting coastal monitoring with community awareness, we hope to help Encinitas residents better understand the geological processes shaping their coastline.</p>
 <p><strong>${esc(DATA.org.name)}</strong> is an independent, student-led educational initiative. It is <strong>not</strong> an official Scripps Institution of Oceanography or City of Encinitas platform.</p>
 <p>We created this project to make coastal science more accessible. Our goals are to explain how bluffs change, share published survey information with clear sources, and encourage safe behavior near the coast.</p>
-<p>${"We aim to bridge the gap between coastal science and community awareness by providing accessible research, educational resources, and reliable information about the changing Encinitas coastline."}</p></div></section>
+</div></section>
 <section class="alt" id="disclaimer"><div class="wrap"><h2>Disclaimer</h2><ul class="disc">
 <li><strong>Independent.</strong> BluffWatch is an independent, student-led educational initiative. It is not affiliated with, sponsored by, or endorsed by Scripps Institution of Oceanography, UC San Diego, the City of Encinitas, or any government agency. Those names are used only to identify the sources of public information.</li>
 <li><strong>Educational purposes only.</strong> Content is for general educational and informational purposes. It is not professional geological, engineering, legal, real-estate or safety advice.</li>
@@ -114,8 +116,7 @@ resources() {
 <li><strong>Past conditions, not real time.</strong> Survey information and research summaries describe conditions on the dates given. They may be outdated and do not show current conditions.</li>
 <li><strong>No warranty.</strong> We work to summarize published sources accurately and link to the originals, but content is provided “as is,” without warranties of any kind about accuracy, completeness or fitness for a purpose. Where this site differs from an original source, the original governs.</li>
 <li><strong>Third-party content.</strong> Links lead to sites we do not control, and we are not responsible for their content. Photographs, data and publications remain the property of their owners and are credited where shown.</li>
-<li><strong>Assumption of risk and limitation of liability.</strong> Visiting coastal areas carries inherent risk. To the fullest extent permitted by law, BluffWatch and its student members are not liable for any loss, injury or damage arising from use of, or reliance on, this site.</li></ul>
-<div class="ph"><strong>Draft.</strong> Have this disclaimer reviewed by your school or sponsoring organization (and a legal adviser if possible) before public launch.</div></div></section>
+<li><strong>Assumption of risk and limitation of liability.</strong> Visiting coastal areas carries inherent risk. To the fullest extent permitted by law, BluffWatch and its student members are not liable for any loss, injury or damage arising from use of, or reliance on, this site.</li></ul></div></section>
 <section><div class="wrap"><h2>Contact</h2><p>For general questions, educational collaboration or community partnerships:</p><p class="mono"><a href="mailto:${esc(DATA.org.contact)}">${esc(DATA.org.contact)}</a></p><p class="mono">Instagram: <a href="https://www.instagram.com/${esc(DATA.org.instagram)}/" target="_blank" rel="noopener noreferrer">@${esc(DATA.org.instagram)}</a></p></div></section>`; }
 };
 
