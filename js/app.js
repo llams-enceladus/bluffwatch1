@@ -45,13 +45,8 @@ function geo(k) { const g = GEO[k]; $("#geo-info").innerHTML = `<h3>${g[0]}</h3>
 function failToggle(b) { const on = $("#xs").classList.toggle("failed"); b.textContent = on ? "Reset bluff" : "Simulate a bluff failure"; b.setAttribute("aria-pressed", on); }
 
 const pages = {
-home() { const h = DATA.heroImage, P = DATA.photos;
-  const slice = a => a.replace("<svg ", '<svg preserveAspectRatio="xMidYMid slice" ');
-  const vis = (k, art) => P[k].src ? `<img src="${esc(P[k].src)}" alt="${esc(P[k].alt)}" loading="lazy"><span class="mono cap">${esc(P[k].credit)}</span>` : slice(art);
-  const wd = (n, k, t, d, to, art, r) => `<section class="wds s${n}"><div class="wrap"><div class="wd ${r?"r":""}"><div class="wv">${vis(k, art)}</div><div><p class="bignum">0${n}</p><h3 class="wh">${t}</h3><p>${d}</p><a class="more" href="#${to}">Explore ${t} →</a></div></div></div></section>`;
-  const art1 = `<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#fff"/><circle cx="400" cy="125" r="200" fill="#176F75"/><circle cx="400" cy="125" r="165" fill="none" stroke="#fff" stroke-width="14"/><circle cx="400" cy="125" r="95" fill="none" stroke="#fff" stroke-width="14"/><path d="M400 125L212 66L246 14Z" fill="#079FB2"/><circle cx="400" cy="125" r="22" fill="#fff"/></svg>`;
-  const art2 = `<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#fff"/><path d="M0 70Q100 55 200 75T400 62V105Q300 120 200 100T0 112Z" fill="#176F75"/><path d="M0 112Q100 100 200 100T400 105V150Q300 168 200 148T0 158Z" fill="#079FB2" fill-opacity=".7"/><path d="M0 158Q100 148 200 148T400 150V198Q300 212 200 192T0 204Z" fill="#FF914D"/><path d="M0 204Q100 196 200 192T400 198V250H0Z" fill="#26363A"/></svg>`;
-  const art3 = `<svg viewBox="0 0 400 250" aria-hidden="true"><rect width="400" height="250" fill="#fff"/><g class="cl" fill="none" stroke="#079FB2" stroke-opacity=".5">${[...Array(8)].map((_,i)=>`<path d="M-10 ${40+i*26}Q120 ${10+i*26} 220 ${50+i*26}T410 ${30+i*26}"/>`).join("")}</g><circle cx="250" cy="125" r="8" fill="#FF914D"/><circle cx="250" cy="125" r="22" fill="none" stroke="#FF914D" stroke-width="2"/></svg>`;
+home() { const h = DATA.heroImage, P = DATA.photos || {};
+  const wd = (n, t, d, to) => `<section class="wds s${n}"><div class="wrap"><div class="wd" style="grid-template-columns:1fr"><div><p class="bignum">0${n}</p><h3 class="wh">${t}</h3><p>${d}</p><a class="more" href="#${to}">Explore ${t} →</a></div></div></div></section>`;
   const phv = i => `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder slide ${i+1} for a bluff photograph"><defs><linearGradient id="sk${i}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ADCE4"/><stop offset="1" stop-color="#079FB2"/></linearGradient></defs><rect width="1600" height="900" fill="url(#sk${i})"/><path d="M0 570H1600V900H0Z" fill="#176F75" fill-opacity=".5"/>${["<path d='M0 430L900 400L980 520L1060 900H0Z' fill='#176F75' fill-opacity='.9'/>","<path d='M640 390L1600 420V900H760L700 520Z' fill='#176F75' fill-opacity='.9'/>","<path d='M0 520Q500 450 900 480L1000 620L1100 900H0Z' fill='#176F75' fill-opacity='.9'/><path d='M900 560L1600 540V900H1000Z' fill='#176F75' fill-opacity='.45'/>"][i]}</svg>`;
   const slides = [...(h.src ? [h] : []), ...DATA.heroSlides.filter(x => x.src)];
   const slideHTML = slides.length ? slides.map(x => `<div class="slide" data-cap="${esc(x.credit)}"><img src="${esc(x.src)}" alt="${esc(x.alt)}"></div>`).join("") : [0,1,2].map(i => `<div class="slide" data-cap="PLACEHOLDER SLIDE ${i+1} · ADD CREDITED BLUFF PHOTOS TO DATA.heroSlides">${phv(i)}</div>`).join("");
@@ -71,10 +66,10 @@ home() { const h = DATA.heroImage, P = DATA.photos;
 <div class="cols"><h2 class="mega">Who<br>we are</h2><div class="c2"><p class="intro">A community-focused coastal monitoring and education initiative.</p><p class="mstate">We aim to bridge the gap between coastal science and community awareness by providing accessible research, educational resources, and reliable information about the changing Encinitas coastline. By connecting coastal monitoring with community awareness, we hope to help Encinitas residents better understand the geological processes shaping their coastline.</p></div></div></div></section>
 
 <section style="padding-bottom:40px"><div class="wrap"><div class="rl mono"><span>03 / 03</span><span>WHAT WE DO</span></div><h2 class="huge">What We Do</h2></div></section>
-${wd(1,"community","Community Resources","Safety guidance and official links to help residents and visitors understand coastal conditions and stay safe.","resources",art3,false)}
-${wd(2,"science","Geological Education","Explaining the geological processes that shape and change the coastline.","science",art2,true)}
-${wd(3,"monitoring","Coastal Monitoring","Making published coastal bluff survey information and observations easier to find and understand.","monitoring",art1,false)}
-${P.band.src?`<section style="padding:0;overflow:hidden"><img data-p=".05" src="${esc(P.band.src)}" alt="${esc(P.band.alt)}" style="width:100%;height:70vh;object-fit:cover;display:block" loading="lazy"><p class="mono wrap">${esc(P.band.credit)}</p></section>`:""}
+${wd(1,"Community Resources","Safety guidance and official links to help residents and visitors understand coastal conditions and stay safe.","resources")}
+${wd(2,"Geological Education","Explaining the geological processes that shape and change the coastline.","science")}
+${wd(3,"Coastal Monitoring","Making published coastal bluff survey information and observations easier to find and understand.","monitoring")}
+${P.band && P.band.src?`<section style="padding:0;overflow:hidden"><img data-p=".05" src="${esc(P.band.src)}" alt="${esc(P.band.alt)}" style="width:100%;height:70vh;object-fit:cover;display:block" loading="lazy"><p class="mono wrap">${esc(P.band.credit)}</p></section>`:""}
 
 
 
